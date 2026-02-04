@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <mea name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Character Counter</title>
+</head>
+<body>
+    <button id="btn">Click</button>
+    <p id="count">0</p>
+
+    <script>  
+        function counter() {
+            let count = 0;
+            let click = false;
+
+            return function () {
+                if (click) return;
+
+                count++;
+                document.getElementById("count").textContent = count;
+                click = true;
+                setTimeout(() => {
+                    click = false;
+                }, 1000);
+            };
+        }
+        const clicked = counter();
+        document.getElementById("btn").addEventListener("click", clicked);
+
+    </script>
+</body>
+</html>
